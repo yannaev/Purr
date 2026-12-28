@@ -47,12 +47,13 @@ public final class PermissionsManager {
     }
 
     public func requestAccessibilityAccess() {
-        let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
-        _ = AXIsProcessTrustedWithOptions(options)
-        if didPromptAccessibility {
+        if !didPromptAccessibility {
+            didPromptAccessibility = true
+            let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
+            _ = AXIsProcessTrustedWithOptions(options)
+        } else {
             openSystemSettings(pane: "Privacy_Accessibility")
         }
-        didPromptAccessibility = true
     }
 
     public func openSystemSettings(pane: String) {

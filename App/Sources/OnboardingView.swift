@@ -4,6 +4,7 @@ import SwiftUI
 struct OnboardingView: View {
     let model: AppModel
     @Environment(\.dismiss) private var dismiss
+    @State private var didRequestAccessibility = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -38,8 +39,11 @@ struct OnboardingView: View {
                     title: "Accessibility",
                     subtitle: "Detect solo Right ⌘ tap and insert text at your cursor",
                     granted: model.permissionStatus.accessibility,
-                    actionTitle: "Open Settings",
-                    action: model.requestAccessibility
+                    actionTitle: didRequestAccessibility ? "Open Settings" : "Allow",
+                    action: {
+                        didRequestAccessibility = true
+                        model.requestAccessibility()
+                    }
                 )
             }
 
