@@ -1,0 +1,418 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		069FF2662B3AF0B0B39DEF0B /* PurrCore in Frameworks */ = {isa = PBXBuildFile; productRef = E7E836E069DC2ACD401E9852 /* PurrCore */; };
+		2A4B733D37DE5402F0F280CA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9A5FF39B0C80133201B231C0 /* Assets.xcassets */; };
+		413F68CD0DD00CAF82795134 /* CTinyASR in Frameworks */ = {isa = PBXBuildFile; productRef = 55F0CE508DA2FCCCFC1F8072 /* CTinyASR */; };
+		4D5FF5FCEB93CE2340C78311 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF226688A7EC76F99C8FA6D /* OnboardingView.swift */; };
+		5EDC11DBE4EA431AE9298B25 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ECF08FB0B06B8370802F6CC /* AppModel.swift */; };
+		7F7A5195AF22A662D21DAE5D /* FloatingIndicatorPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8759C954C9126E22A3706C /* FloatingIndicatorPanel.swift */; };
+		DB5DFBCED8E64B62B047E382 /* PurrMacOS in Frameworks */ = {isa = PBXBuildFile; productRef = 2FEA5E6B4ACA37CF41EA9B59 /* PurrMacOS */; };
+		F353DF200B26E23BB3958746 /* PurrApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9553BCCEA2AD68A42FFD5BE7 /* PurrApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		04F5EACFA8E6E3EFB2E78730 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		36B6F9420A8420D1FE6A0B63 /* Purr.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Purr.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3ECF08FB0B06B8370802F6CC /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		9553BCCEA2AD68A42FFD5BE7 /* PurrApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurrApp.swift; sourceTree = "<group>"; };
+		9A5FF39B0C80133201B231C0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		ABF226688A7EC76F99C8FA6D /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		CC8759C954C9126E22A3706C /* FloatingIndicatorPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingIndicatorPanel.swift; sourceTree = "<group>"; };
+		F3375DDAC23B10C8A44166C3 /* PurrCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PurrCore; path = ../Packages/PurrCore; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C08684636F92EA56E89570DB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				069FF2662B3AF0B0B39DEF0B /* PurrCore in Frameworks */,
+				DB5DFBCED8E64B62B047E382 /* PurrMacOS in Frameworks */,
+				413F68CD0DD00CAF82795134 /* CTinyASR in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		20527927E4E7E83FF17EFA34 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				F3375DDAC23B10C8A44166C3 /* PurrCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		9DC96AFBF3DAAAC434071682 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				3ECF08FB0B06B8370802F6CC /* AppModel.swift */,
+				CC8759C954C9126E22A3706C /* FloatingIndicatorPanel.swift */,
+				ABF226688A7EC76F99C8FA6D /* OnboardingView.swift */,
+				9553BCCEA2AD68A42FFD5BE7 /* PurrApp.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A71F95C5A9BE8E1A77C26C64 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				04F5EACFA8E6E3EFB2E78730 /* Signing.xcconfig */,
+			);
+			name = App;
+			path = .;
+			sourceTree = "<group>";
+		};
+		ADFBCA1788CCB63EBD4DC6AE /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9A5FF39B0C80133201B231C0 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		CDFD975421650A21D4E2D280 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				36B6F9420A8420D1FE6A0B63 /* Purr.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EFB8E4736FA6C3FAB6DFA37B = {
+			isa = PBXGroup;
+			children = (
+				A71F95C5A9BE8E1A77C26C64 /* App */,
+				20527927E4E7E83FF17EFA34 /* Packages */,
+				ADFBCA1788CCB63EBD4DC6AE /* Resources */,
+				9DC96AFBF3DAAAC434071682 /* Sources */,
+				CDFD975421650A21D4E2D280 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1F8AD6A791FF993F8722F287 /* Purr */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EF47EC75BFF47C7E2CBA3B2F /* Build configuration list for PBXNativeTarget "Purr" */;
+			buildPhases = (
+				0EBA8C2FBDBB5BB38484E30F /* Sources */,
+				BB3410D35C9314EED8B873F3 /* Resources */,
+				C08684636F92EA56E89570DB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Purr;
+			packageProductDependencies = (
+				E7E836E069DC2ACD401E9852 /* PurrCore */,
+				2FEA5E6B4ACA37CF41EA9B59 /* PurrMacOS */,
+				55F0CE508DA2FCCCFC1F8072 /* CTinyASR */,
+			);
+			productName = Purr;
+			productReference = 36B6F9420A8420D1FE6A0B63 /* Purr.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46CF9BD7FAAAD55AF4020A97 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1F8AD6A791FF993F8722F287 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = FAAF5CD0B96537E15D1BD009 /* Build configuration list for PBXProject "Purr" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EFB8E4736FA6C3FAB6DFA37B;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				593E3797DF8DB4D6D11FE18F /* XCLocalSwiftPackageReference "../Packages/PurrCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CDFD975421650A21D4E2D280 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1F8AD6A791FF993F8722F287 /* Purr */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BB3410D35C9314EED8B873F3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2A4B733D37DE5402F0F280CA /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0EBA8C2FBDBB5BB38484E30F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5EDC11DBE4EA431AE9298B25 /* AppModel.swift in Sources */,
+				7F7A5195AF22A662D21DAE5D /* FloatingIndicatorPanel.swift in Sources */,
+				4D5FF5FCEB93CE2340C78311 /* OnboardingView.swift in Sources */,
+				F353DF200B26E23BB3958746 /* PurrApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1B871E5023F962D1328F56EB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 04F5EACFA8E6E3EFB2E78730 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4EE9D95FD51E687F2B9B99B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/Purr.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/../third_party/prebuilt/lib",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ltinyasr",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.purr.dictation;
+				PRODUCT_NAME = Purr;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		AB66BFA20662222BAA6148E4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 04F5EACFA8E6E3EFB2E78730 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D05BA9087517CD1A8D8B273E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/Purr.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/../third_party/prebuilt/lib",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ltinyasr",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.purr.dictation;
+				PRODUCT_NAME = Purr;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		EF47EC75BFF47C7E2CBA3B2F /* Build configuration list for PBXNativeTarget "Purr" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4EE9D95FD51E687F2B9B99B3 /* Debug */,
+				D05BA9087517CD1A8D8B273E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FAAF5CD0B96537E15D1BD009 /* Build configuration list for PBXProject "Purr" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B871E5023F962D1328F56EB /* Debug */,
+				AB66BFA20662222BAA6148E4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		593E3797DF8DB4D6D11FE18F /* XCLocalSwiftPackageReference "../Packages/PurrCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/PurrCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2FEA5E6B4ACA37CF41EA9B59 /* PurrMacOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PurrMacOS;
+		};
+		55F0CE508DA2FCCCFC1F8072 /* CTinyASR */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CTinyASR;
+		};
+		E7E836E069DC2ACD401E9852 /* PurrCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PurrCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 46CF9BD7FAAAD55AF4020A97 /* Project object */;
+}

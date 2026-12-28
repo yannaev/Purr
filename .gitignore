@@ -1,0 +1,46 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode & SwiftPM
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+*.xcuserdata/
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcarchive
+
+# Rust / TinyASR local sources & build outputs (fetched/built via scripts/build-tinyasr.sh)
+third_party/tinyasr/
+third_party/prebuilt/
+third_party/**/target/
+build/
+*.a
+*.dylib
+*.xcframework/
+
+# Local Xcode signing overrides & release packages
+App/Local.xcconfig
+dist/
+
+# Downloaded ASR models & test audio
+/models/
+*.tzf
+*.bin
+*.bin.gz
+*.onnx
+
+# Editor / Agent local scratch
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

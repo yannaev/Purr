@@ -1,0 +1,4 @@
+// Copy this file to App/Local.xcconfig and set your Apple Development Team ID
+// so macOS preserves Accessibility and Input Monitoring permissions across rebuilds.
+// Leave empty for ad-hoc local signing.
+DEVELOPMENT_TEAM =

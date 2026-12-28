@@ -1,0 +1,3 @@
+// Optional local signing override (gitignored).
+// Copy App/Local.xcconfig.example -> App/Local.xcconfig to configure your Apple Development Team ID.
+#include? "Local.xcconfig"
