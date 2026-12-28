@@ -68,6 +68,9 @@
   - `swift test --package-path Packages/PurrCore` -> 19/19 tests in 5 suites passed (including live `CTinyASR` C FFI linkage).
   - `xcodegen generate --spec App/project.yml` -> generated `App/Purr.xcodeproj`.
   - `xcodebuild -project App/Purr.xcodeproj -scheme Purr -configuration Debug -destination 'platform=macOS,arch=arm64' build` -> `** BUILD SUCCEEDED **` (signed with Apple Development certificate).
+### 2026-12-29 — Release v0.1.1 (Antigravity)
+- **What was done:** Bumped version to `0.1.1` (build 2), tagged `v0.1.1`, and built/notarized `dist/Purr-v0.1.1-arm64.dmg` with the Accessibility onboarding popup fix.
+
 ### 2026-12-29 — Fix Duplicate Accessibility Alert in Setup (Antigravity)
 - **What was done:** Fixed `PermissionsManager.requestAccessibilityAccess()` so `AXIsProcessTrustedWithOptions(prompt: true)` is only called on the first click (`Allow` button); subsequent clicks (`Open Settings`) open System Settings directly without spawning a redundant modal macOS `Accessibility Access` alert on top of System Settings.
 - **Verification:** `swift test --package-path Packages/PurrCore` (23/23 passed).
