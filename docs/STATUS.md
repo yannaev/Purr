@@ -68,6 +68,10 @@
   - `swift test --package-path Packages/PurrCore` -> 19/19 tests in 5 suites passed (including live `CTinyASR` C FFI linkage).
   - `xcodegen generate --spec App/project.yml` -> generated `App/Purr.xcodeproj`.
   - `xcodebuild -project App/Purr.xcodeproj -scheme Purr -configuration Debug -destination 'platform=macOS,arch=arm64' build` -> `** BUILD SUCCEEDED **` (signed with Apple Development certificate).
+### 2026-12-29 — Apple Developer ID Signing & Notarization (Antigravity)
+- **What was done:** Upgraded `scripts/build-release-dmg.sh` to auto-detect `Developer ID Application`, sign with Hardened Runtime + timestamp, submit to Apple Notary Service (`xcrun notarytool --wait`), staple ticket (`xcrun stapler`), and verify with `spctl`. Removed the `xattr -cr` Gatekeeper workaround from `README.md`.
+- **Verification:** `NOTARY_PROFILE=purr-notary ./scripts/build-release-dmg.sh 0.1.0` -> `status: Accepted`, `The staple and validate action worked!`, `spctl: accepted (source=Notarized Developer ID)`, SHA-256 `e71ca223c57d3060a82d2fac11d61eccf40c80d9e5b8e1e899b9aa9759225de9`.
+
 ### 2026-12-29 — Public GitHub Release v0.1.0 Prep (Antigravity)
 - **What was done:** Added GPL-3.0 `LICENSE`, generated native macOS `AppIcon.appiconset` (`scripts/generate-icon.swift`), switched `App/project.yml` to portable `App/Signing.xcconfig` (`#include? "Local.xcconfig"`), added `scripts/build-release-dmg.sh` to package `dist/Purr-v0.1.0-arm64.dmg` + `SHA256SUMS.txt`, and wrote the public `README.md`.
 - **Verification:** `swift test --package-path Packages/PurrCore` (23/23 passed); `./scripts/build-release-dmg.sh 0.1.0` built, ad-hoc signed, verified, and created DMG.

@@ -5,6 +5,7 @@
 Tap **Right `⌘`** once, speak, and watch text appear directly at your cursor. Tap **Right `⌘`** again — or simply press **Enter** to send your message — and dictation stops cleanly.
 
 ![Platform](https://img.shields.io/badge/macOS-14.0%2B%20(Apple%20Silicon)-black?logo=apple)
+![Signing](https://img.shields.io/badge/Apple-Signed%20%26%20Notarized-34C759?logo=apple)
 ![Swift](https://img.shields.io/badge/Swift-6.0-F05138?logo=swift&logoColor=white)
 ![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue)
 
@@ -24,16 +25,11 @@ Tap **Right `⌘`** once, speak, and watch text appear directly at your cursor. 
 ## Download & Install
 
 1. Download the latest **`Purr-v0.1.0-arm64.dmg`** from [**GitHub Releases**](https://github.com/yannaev/Purr/releases).
-2. Open the `.dmg` and drag **Purr.app** into **Applications**.
-3. **First launch (macOS Gatekeeper note):** Because this open-source build is currently ad-hoc signed (not Apple-notarized yet), macOS may warn that the app is from an unidentified developer. Run once in Terminal:
-   ```bash
-   xattr -cr /Applications/Purr.app
-   ```
-   *(Or open **System Settings → Privacy & Security** and click **Open Anyway**.)*
-4. Launch **Purr** from Applications. In the **Purr Setup** window:
+2. Open the `.dmg` and drag **Purr.app** into **Applications** *(signed with Developer ID & notarized by Apple — opens cleanly with no Gatekeeper workaround needed)*.
+3. Launch **Purr** from Applications. In the **Purr Setup** window:
    - Grant **Microphone** and **Accessibility** permissions.
    - Click **Download** to fetch the offline speech models (~41 MB, saved to `~/Library/Application Support/Purr/models/`).
-5. Put your cursor in any app and tap **Right `⌘`**!
+4. Put your cursor in any app and tap **Right `⌘`**!
 
 > **Requirements:** Apple Silicon Mac (`M1` / `M2` / `M3` / `M4` / `M5`) running **macOS 14.0 (Sonoma)** or newer.
 
@@ -74,8 +70,8 @@ cp App/Local.xcconfig.example App/Local.xcconfig
 # 4. Build Release and install to /Applications/Purr.app
 ./scripts/install-app.sh
 
-# 5. Build a distributable DMG installer in dist/
-./scripts/build-release-dmg.sh 0.1.0
+# 5. Build a distributable DMG installer in dist/ (pass NOTARY_PROFILE=<keychain-profile> to notarize & staple)
+NOTARY_PROFILE=purr-notary ./scripts/build-release-dmg.sh 0.1.0
 ```
 
 ---
