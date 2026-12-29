@@ -68,6 +68,10 @@
   - `swift test --package-path Packages/PurrCore` -> 19/19 tests in 5 suites passed (including live `CTinyASR` C FFI linkage).
   - `xcodegen generate --spec App/project.yml` -> generated `App/Purr.xcodeproj`.
   - `xcodebuild -project App/Purr.xcodeproj -scheme Purr -configuration Debug -destination 'platform=macOS,arch=arm64' build` -> `** BUILD SUCCEEDED **` (signed with Apple Development certificate).
+### 2026-12-30 — Smart Leading-Space Insertion & Release v0.1.2 (Antigravity)
+- **What was done:** Added `LeadingSpacePolicy` (`PurrCore`) and Accessibility caret lookback (`MacOSFocusProvider.precedingCharacterContext()` using `kAXSelectedTextRangeAttribute` + `kAXStringForRangeParameterizedAttribute` / `kAXValueAttribute` fallback) plus same-app session continuation tracking (reset on any user key/mouse activity via `GlobalHotkeyMonitor.onUserInputActivity` or Enter) so resuming dictation right after punctuation/words (e.g. `допустим. Потом`) never glues words together while never inserting stray spaces at the start of empty fields. Aligned `scripts/install-app.sh` to sign with `Developer ID Application` when available, bumped version to `0.1.2` (build 3), tagged `v0.1.2`, and notarized `dist/Purr-v0.1.2-arm64.dmg`.
+- **Verification:** `swift test --package-path Packages/PurrCore` (29/29 tests in 6 suites passed); `NOTARY_PROFILE=purr-notary ./scripts/build-release-dmg.sh 0.1.2`.
+
 ### 2026-12-29 — Release v0.1.1 (Antigravity)
 - **What was done:** Bumped version to `0.1.1` (build 2), tagged `v0.1.1`, and built/notarized `dist/Purr-v0.1.1-arm64.dmg` with the Accessibility onboarding popup fix.
 

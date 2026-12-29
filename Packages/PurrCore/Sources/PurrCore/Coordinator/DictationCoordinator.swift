@@ -43,6 +43,11 @@ public final class DictationCoordinator {
     private var accumulatedSessionText: String = ""
     private var currentUtteranceText: String = ""
     private var hasCommittedUtterance: Bool = false
+    private var needsLeadingSpaceForFirstUtterance: Bool = false
+
+    // Fallback continuation tracker for apps where AXSelectedTextRange is unavailable (e.g., Terminal / Electron).
+    private var lastCompletedFocus: FocusContext?
+    private var lastCompletedEndedWithAttachableText: Bool = false
 
     // Optimistic RU -> EN voice auto-detect state for `.autoVoice` mode.
     private var isAutoVoiceSession: Bool = false
@@ -81,9 +86,17 @@ public final class DictationCoordinator {
         }
     }
 
+    /// Called whenever the user presses a physical key or clicks the mouse so the fallback
+    /// continuation heuristic never prepends a stray space after manual navigation or editing.
+    public func noteUserInputActivity() {
+        lastCompletedFocus = nil
+        lastCompletedEndedWithAttachableText = false
+    }
+
     /// Stops dictation immediately when the user presses Enter to submit a message.
     /// Does NOT emit trailing Backspaces or second-pass edits into the already-submitted field.
     public func handleEnterKeyPressed() async {
+        noteUserInputActivity()
         guard stopOnEnterEnabled else { return }
         guard case .listening = state else { return }
 
@@ -193,6 +206,17 @@ public final class DictationCoordinator {
             activeSink = sink
 
             let startFocus = focusProvider.currentFocusContext()
+            let continuingPreviousInSameApp = lastCompletedEndedWithAttachableText
+                && lastCompletedFocus?.appPID == startFocus.appPID
+                && startFocus.appPID > 0
+            let cursorContext = focusProvider.precedingCharacterContext()
+            needsLeadingSpaceForFirstUtterance = LeadingSpacePolicy.shouldPrependLeadingSpace(
+                cursorContext: cursorContext,
+                continuingPreviousSessionInSameApp: continuingPreviousInSameApp
+            )
+            lastCompletedFocus = nil
+            lastCompletedEndedWithAttachableText = false
+
             await sink.beginSession(context: startFocus)
 
             try await asrEngine.startSession(language: initialLanguage)
@@ -250,6 +274,18 @@ public final class DictationCoordinator {
 
             let finalSessionText = composedPreviewText()
             try await activeSink?.endSession(finalText: finalSessionText.isEmpty ? nil : finalSessionText)
+
+            if !finalSessionText.isEmpty {
+                lastCompletedFocus = focusProvider.currentFocusContext()
+                if let lastChar = finalSessionText.last {
+                    lastCompletedEndedWithAttachableText = !lastChar.isWhitespace && !lastChar.isNewline
+                } else {
+                    lastCompletedEndedWithAttachableText = false
+                }
+            } else {
+                lastCompletedFocus = nil
+                lastCompletedEndedWithAttachableText = false
+            }
 
             if soundFeedbackEnabled {
                 soundFeedback.playStopSound()
@@ -385,12 +421,8 @@ public final class DictationCoordinator {
     }
 
     private func formatUtteranceSegment(_ raw: String) -> String {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return "" }
-        if hasCommittedUtterance {
-            return " " + trimmed
-        }
-        return trimmed
+        let needsLeadingSpace = hasCommittedUtterance || needsLeadingSpaceForFirstUtterance
+        return LeadingSpacePolicy.formatSegment(raw, needsLeadingSpace: needsLeadingSpace)
     }
 
     private func composedPreviewText() -> String {

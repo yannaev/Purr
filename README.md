@@ -24,7 +24,7 @@ Tap **Right `⌘`** once, speak, and watch text appear directly at your cursor. 
 
 ## Download & Install
 
-1. Download the latest **`Purr-v0.1.1-arm64.dmg`** from [**GitHub Releases**](https://github.com/yannaev/Purr/releases).
+1. Download the latest **`Purr-v0.1.2-arm64.dmg`** from [**GitHub Releases**](https://github.com/yannaev/Purr/releases).
 2. Open the `.dmg` and drag **Purr.app** into **Applications** *(signed with Developer ID & notarized by Apple — opens cleanly with no Gatekeeper workaround needed)*.
 3. Launch **Purr** from Applications. In the **Purr Setup** window:
    - Grant **Microphone** and **Accessibility** permissions.

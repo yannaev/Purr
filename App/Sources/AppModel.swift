@@ -251,6 +251,11 @@ final class AppModel {
                     Task { @MainActor [weak self] in
                         await self?.coordinator.handleEnterKeyPressed()
                     }
+                },
+                onUserInputActivity: { [weak self] in
+                    Task { @MainActor [weak self] in
+                        self?.coordinator.noteUserInputActivity()
+                    }
                 }
             )
             hotkeyActive = true

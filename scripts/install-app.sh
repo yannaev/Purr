@@ -14,6 +14,10 @@ if [[ ! -f "${REPO_ROOT}/third_party/prebuilt/lib/libtinyasr.a" ]]; then
     "${SCRIPT_DIR}/build-tinyasr.sh"
 fi
 
+# Prefer Developer ID Application when installed so local installs match release DMGs
+# and macOS TCC preserves Accessibility permissions seamlessly across rebuilds.
+DETECTED_DEV_ID="$(security find-identity -v -p codesigning 2>/dev/null | grep -m1 '"Developer ID Application:' | sed -E 's/.*"([^"]+)".*/\1/' || true)"
+
 echo "==> Regenerating App/Purr.xcodeproj..."
 xcodegen generate --spec "${REPO_ROOT}/App/project.yml"
 
@@ -32,6 +36,15 @@ pkill -x Purr 2>/dev/null || true
 echo "==> Installing to ${APP_DST}..."
 rm -rf "${APP_DST}"
 cp -R "${APP_SRC}" "${APP_DST}"
+
+if [[ -n "${DETECTED_DEV_ID}" ]]; then
+    echo "==> Signing ${APP_DST} with '${DETECTED_DEV_ID}' (Hardened Runtime)..."
+    codesign --force --deep --options runtime --timestamp \
+        --sign "${DETECTED_DEV_ID}" \
+        --entitlements "${REPO_ROOT}/App/Resources/Purr.entitlements" \
+        "${APP_DST}"
+    codesign --verify --deep --strict "${APP_DST}"
+fi
 
 echo "==> Installed ${APP_DST}. Launching..."
 open "${APP_DST}"

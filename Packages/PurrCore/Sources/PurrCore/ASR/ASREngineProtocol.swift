@@ -39,6 +39,13 @@ public protocol AudioCaptureProvider: Sendable {
 @MainActor
 public protocol FocusProvider: AnyObject {
     func currentFocusContext() -> FocusContext
+    func precedingCharacterContext() -> CursorPrecedingContext
+}
+
+public extension FocusProvider {
+    func precedingCharacterContext() -> CursorPrecedingContext {
+        .unavailable
+    }
 }
 
 @MainActor

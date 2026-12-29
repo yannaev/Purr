@@ -1,4 +1,5 @@
 import AppKit
+import ApplicationServices
 import Carbon
 import CoreGraphics
 import Foundation
@@ -14,6 +15,74 @@ public final class MacOSFocusProvider: FocusProvider {
             return .unknown
         }
         return FocusContext(appPID: app.processIdentifier, bundleIdentifier: app.bundleIdentifier)
+    }
+
+    public func precedingCharacterContext() -> CursorPrecedingContext {
+        let systemWide = AXUIElementCreateSystemWide()
+        var focusedRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(
+            systemWide,
+            kAXFocusedUIElementAttribute as CFString,
+            &focusedRef
+        ) == .success, let focusedRef else {
+            return .unavailable
+        }
+
+        // swiftlint:disable:next force_cast
+        let element = focusedRef as! AXUIElement
+
+        var rangeRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(
+            element,
+            kAXSelectedTextRangeAttribute as CFString,
+            &rangeRef
+        ) == .success,
+              let rangeRef,
+              CFGetTypeID(rangeRef) == AXValueGetTypeID() else {
+            return .unavailable
+        }
+
+        var cfRange = CFRange(location: 0, length: 0)
+        // swiftlint:disable:next force_cast
+        guard AXValueGetValue(rangeRef as! AXValue, .cfRange, &cfRange) else {
+            return .unavailable
+        }
+
+        if cfRange.location <= 0 {
+            return .startOfField
+        }
+
+        // Fast path: query only the 1–2 UTF-16 code units before the caret (handles surrogate pairs cleanly
+        // without copying large documents).
+        let lookbackLen = min(cfRange.location, 2)
+        var lookbackRange = CFRange(location: cfRange.location - lookbackLen, length: lookbackLen)
+        if let axRange = AXValueCreate(.cfRange, &lookbackRange) {
+            var strRef: CFTypeRef?
+            if AXUIElementCopyParameterizedAttributeValue(
+                element,
+                kAXStringForRangeParameterizedAttribute as CFString,
+                axRange,
+                &strRef
+            ) == .success, let snippet = strRef as? String, let lastChar = snippet.last {
+                return .character(lastChar)
+            }
+        }
+
+        // Fallback path: read kAXValueAttribute using UTF-16 offset semantics.
+        var valueRef: CFTypeRef?
+        if AXUIElementCopyAttributeValue(element, kAXValueAttribute as CFString, &valueRef) == .success,
+           let fullString = valueRef as? String {
+            let nsString = fullString as NSString
+            if cfRange.location <= nsString.length {
+                let start = max(0, cfRange.location - lookbackLen)
+                let snippet = nsString.substring(with: NSRange(location: start, length: cfRange.location - start))
+                if let lastChar = snippet.last {
+                    return .character(lastChar)
+                }
+            }
+        }
+
+        return .unavailable
     }
 }
 

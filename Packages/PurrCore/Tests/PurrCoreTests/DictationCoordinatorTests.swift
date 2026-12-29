@@ -99,7 +99,9 @@ private actor MockOutputSink: DictationOutputSink {
 @MainActor
 private final class MockFocusProvider: FocusProvider {
     var focus = FocusContext(appPID: 1001, bundleIdentifier: "com.apple.Notes")
+    var precedingContext: CursorPrecedingContext = .startOfField
     func currentFocusContext() -> FocusContext { focus }
+    func precedingCharacterContext() -> CursorPrecedingContext { precedingContext }
 }
 
 @MainActor
@@ -300,5 +302,86 @@ struct DictationCoordinatorTests {
         await coordinator.stopDictation()
         #expect(coordinator.state == .idle)
         #expect(await liveSink.endedFinalText == "My name is Alexander.")
+    }
+
+    @Test("Prepends leading space when starting right after a period via Accessibility")
+    func prependsSpaceAfterPeriodViaAX() async throws {
+        let tempDir = try makeDummyModelDir()
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let manager = ModelManager(modelsDirectory: tempDir)
+        let asr = MockASREngine()
+        await asr.setResponses(push: [[.partial("Потом")]], finish: [.committed("Потом.")])
+
+        let audio = MockAudioCapture()
+        let liveSink = MockOutputSink()
+        let focus = MockFocusProvider()
+        focus.precedingContext = .character(".")
+
+        let coordinator = DictationCoordinator(
+            modelManager: manager,
+            asrEngine: asr,
+            audioCapture: audio,
+            liveOutputSink: liveSink,
+            pasteOutputSink: MockOutputSink(),
+            focusProvider: focus,
+            languageResolver: MockLanguageResolver(),
+            soundFeedback: MockSoundFeedback()
+        )
+        coordinator.languageMode = .russian
+
+        await coordinator.startDictation()
+        audio.emit(samples: [Float](repeating: 0.1, count: 1600), rms: 0.4)
+        try await Task.sleep(for: .milliseconds(40))
+        await coordinator.stopDictation()
+
+        let applied = await liveSink.appliedHypotheses
+        #expect(!applied.isEmpty)
+        #expect(applied[0] == (" Потом", false))
+        #expect(await liveSink.endedFinalText == " Потом.")
+    }
+
+    @Test("Prepends space when resuming immediately in same app without AX, and resets on user input")
+    func fallbackContinuationWithoutAX() async throws {
+        let tempDir = try makeDummyModelDir()
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let manager = ModelManager(modelsDirectory: tempDir)
+        let asr = MockASREngine()
+        let audio = MockAudioCapture()
+        let liveSink = MockOutputSink()
+        let focus = MockFocusProvider()
+        focus.precedingContext = .unavailable
+
+        let coordinator = DictationCoordinator(
+            modelManager: manager,
+            asrEngine: asr,
+            audioCapture: audio,
+            liveOutputSink: liveSink,
+            pasteOutputSink: MockOutputSink(),
+            focusProvider: focus,
+            languageResolver: MockLanguageResolver(),
+            soundFeedback: MockSoundFeedback()
+        )
+        coordinator.languageMode = .russian
+
+        // Session 1: first dictation -> no leading space.
+        await asr.setResponses(push: [], finish: [.committed("допустим.")])
+        await coordinator.startDictation()
+        await coordinator.stopDictation()
+        #expect(await liveSink.endedFinalText == "допустим.")
+
+        // Session 2: immediate resume in same app with no user clicks/keys -> prepends space!
+        await asr.setResponses(push: [], finish: [.committed("Потом.")])
+        await coordinator.startDictation()
+        await coordinator.stopDictation()
+        #expect(await liveSink.endedFinalText == " Потом.")
+
+        // User clicks or types between sessions -> resets continuation, no leading space.
+        coordinator.noteUserInputActivity()
+        await asr.setResponses(push: [], finish: [.committed("Новая фраза.")])
+        await coordinator.startDictation()
+        await coordinator.stopDictation()
+        #expect(await liveSink.endedFinalText == "Новая фраза.")
     }
 }

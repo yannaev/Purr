@@ -20,6 +20,7 @@ public final class GlobalHotkeyMonitor: @unchecked Sendable {
     private var detector: RightCommandTapDetector
     private var onToggle: (@Sendable () -> Void)?
     private var onStopOnEnter: (@Sendable () -> Void)?
+    private var onUserInputActivity: (@Sendable () -> Void)?
 
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
@@ -36,13 +37,15 @@ public final class GlobalHotkeyMonitor: @unchecked Sendable {
 
     public func start(
         onToggle: @escaping @Sendable () -> Void,
-        onStopOnEnter: @escaping @Sendable () -> Void = {}
+        onStopOnEnter: @escaping @Sendable () -> Void = {},
+        onUserInputActivity: @escaping @Sendable () -> Void = {}
     ) throws {
         stop()
 
         lock.withLock {
             self.onToggle = onToggle
             self.onStopOnEnter = onStopOnEnter
+            self.onUserInputActivity = onUserInputActivity
             self.detector.reset()
         }
 
@@ -119,6 +122,7 @@ public final class GlobalHotkeyMonitor: @unchecked Sendable {
             tapRunLoop = nil
             onToggle = nil
             onStopOnEnter = nil
+            onUserInputActivity = nil
             detector.reset()
             return current
         }
@@ -186,8 +190,17 @@ public final class GlobalHotkeyMonitor: @unchecked Sendable {
             return
         }
 
-        let (action, toggleCallback, enterCallback): (HotkeyAction, (@Sendable () -> Void)?, (@Sendable () -> Void)?) = lock.withLock {
-            (detector.handle(inputEvent), onToggle, onStopOnEnter)
+        let (action, toggleCallback, enterCallback, activityCallback): (
+            HotkeyAction,
+            (@Sendable () -> Void)?,
+            (@Sendable () -> Void)?,
+            (@Sendable () -> Void)?
+        ) = lock.withLock {
+            (detector.handle(inputEvent), onToggle, onStopOnEnter, onUserInputActivity)
+        }
+
+        if type == .keyDown || type == .leftMouseDown || type == .rightMouseDown {
+            activityCallback?()
         }
 
         switch action {
